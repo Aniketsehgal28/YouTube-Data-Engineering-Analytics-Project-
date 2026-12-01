@@ -1,33 +1,44 @@
-# YouTube-Data-Engineering-Analytics-Project-
+# YouTube Data Engineering and Analytics Project
 
+## Overview
 
-Overview :
+This project explores a data pipeline and analytics workflow for regional YouTube trending videos. The goal is to ingest the dataset, store and transform it in AWS, query the results, and present useful trends in a dashboard.
 
-This project aims to securely manage, streamline, and perform analysis on the structured and semi-structured YouTube videos data based on the video categories and the trending metrics.
+## Dataset
 
-Project Goals :
+The project uses the [YouTube Trending Video Dataset on Kaggle](https://www.kaggle.com/datasets/datasnaek/youtube-new). It contains region-specific CSV and JSON data, including video details, publication time, tags, views, likes, comments, and category identifiers.
 
-Data Ingestion — Build a mechanism to ingest data from different sources
-ETL System — We are getting data in raw format, transforming this data into the proper format
-Data lake — We will be getting data from multiple sources so we need centralized repo to store them
-Scalability — As the size of our data increases, we need to make sure our system scales with it
-Cloud — We can’t process vast amounts of data on our local computer so we need to use the cloud, in this case, we will use AWS
-Reporting — Build a dashboard to get answers to the question we asked earlier
-Services we will be using
-Amazon S3: Amazon S3 is an object storage service that provides manufacturing scalability, data availability, security, and performance.
-AWS IAM: This is nothing but identity and access management which enables us to manage access to AWS services and resources securely.
-QuickSight: Amazon QuickSight is a scalable, serverless, embeddable, machine learning-powered business intelligence (BI) service built for the cloud.
-AWS Glue: A serverless data integration service that makes it easy to discover, prepare, and combine data for analytics, machine learning, and application development.
-AWS Lambda: Lambda is a computing service that allows programmers to run code without creating or managing servers.
-AWS Athena: Athena is an interactive query service for S3 in which there is no need to load data it stays in S3.
+## Planned architecture
 
+The diagram shows the intended design described for this project. It is a planning view, not evidence that the services have been deployed.
 
-Dataset Used :
+```mermaid
+flowchart LR
+    source["Kaggle regional dataset"] --> raw["Amazon S3: source data"]
+    raw --> glue["AWS Glue and PySpark: catalog and transform"]
+    glue --> curated["Amazon S3: curated data"]
+    curated --> athena["Amazon Athena: SQL analysis"]
+    athena --> quicksight["Amazon QuickSight: dashboards"]
+    lambda["AWS Lambda: planned automation"] -.-> raw
+    iam["AWS IAM: access control"] -.-> raw
+```
 
-This Kaggle dataset contains statistics (CSV files) on daily popular YouTube videos over the course of many months. There are up to 200 trending videos published every day for many locations. The data for each region is in its own file. The video title, channel title, publication time, tags, views, likes and dislikes, description, and comment count are among the items included in the data. A category_id field, which differs by area, is also included in the JSON file linked to the region.
+## AWS services in scope
 
-https://www.kaggle.com/datasets/datasnaek/youtube-new
+- **Amazon S3** stores the source and processed data.
+- **AWS Glue** supports data discovery and transformation.
+- **AWS Lambda** is intended for serverless automation.
+- **Amazon Athena** queries data stored in S3.
+- **Amazon QuickSight** presents analysis in dashboards.
+- **AWS IAM** controls access to AWS resources.
 
+## Repository files
 
+- `lambda_function.py`
+- `pyspark_code.py`
+- `s3_cli_command.sh`
+- `Screenshot 2026-09-14 002047.png`
 
-![Data Engineering Architecture](architecture.png)
+## Current status
+
+The repository contains the files listed above. Setup, configuration, execution, and deployment instructions are not yet documented here, so the planned workflow should not be treated as a verified deployment.
